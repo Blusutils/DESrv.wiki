@@ -37,8 +37,8 @@ sudo apt-get update && \
 ```sh
 wget https://github.com/Blusutils/DESrv/releases/latest/download/DESrv_Linux.tar.gz
 tar –xvzf DESrv_Linux.tar.gz -C ./DESrv
-cd DESrv
+cd ./DESrv/outs-linux
 ```
-3. Type `des-run`.
+3. Type `./des-run`.
 
 4. DESrv cannot be started without any extensions. So, you need to find some or use our solutions like `DirectSock`.
