@@ -35,7 +35,7 @@ sudo apt-get update && \
 ```
 2. Download latest DESrv binaries and unarchive them:
 ```sh
-wget https://github.com/Blusutils/DESrv/releases/download/latest/DESrv_Linux.tar.gz
+wget https://github.com/Blusutils/DESrv/releases/latest/download/DESrv_Linux.tar.gz
 tar –xvzf DESrv_Linux.tar.gz -C /DESrv
 cd DESrv
 ```
