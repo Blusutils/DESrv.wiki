@@ -1,11 +1,11 @@
 # DESrv configuration guide
 
 If you want to change configuration parameters for DESrv, there are three ways:
-  * Run `des-config` and follow messages in console to perform configuration.
-  * Delete the `config.json` file and then run `des-run` (same effect as in way above).
+  * Run `DESrv --config` and follow messages in console to perform configuration.
+  * Delete the `config.json` file and then run `DESrv` (same effect as in way above).
   * Edit `config.json` directly
 
-All values in this file is overridable on server run. Just pass command line argument with same name as field name in config. In example:
+All values in this file is overridable on start. Just pass command line argument with same name as field name in config. In example:
 
 ```jsonc
 // config file 
@@ -18,19 +18,23 @@ All values in this file is overridable on server run. Just pass command line arg
 
 ```batch
 :: in Windows cmd
-des-run --loglevel warn
+des-run --c:loglevel warn
 ```
 
 In this example loglevel will be overriden for this run of server but IP address will stay 127.0.0.1.
 
 ## List of available `config.json` params
-| Param name         | Type                   | Is required? | Default value   | Added in version | Description                                                                                      |
-|--------------------|------------------------|--------------|-----------------|------------------|--------------------------------------------------------------------------------------------------|
-| ipAddress          | string                 | no           | 127.0.0.1       | 1.0.0            | Default host IP to bind it to sockets.                                                           |
-| logLevel           | int                    | no           | 0               | 1.0.0            | DESCEndLib logger level.                                                                         |
-| randomMode         | string                 | no           | dotnet          | 1.2.0            | Sets random integers generator (`dotnet`, `cpp`, `randomorg`, `lava` or any other from plugins). |
-| preferSecure       | bool                   | no           | false           | not implemented  | Prefers all sockets to use secured connection (in example WSS instead standard Websockets).      |
-| sequredChannel     | bool                   | no           | false           | not implemented  | Enables "SequredChannel" feature (only for Plugins and Add-ons that supports it).                |
-| extensionsToLoad   | array<string>          | no           | []              | 1.4.0           | Indicates which extensions will need to be loaded.                                               |
-| extensionsSettings | object<string,dynamic> | yes          | {}              | not implemented  | Contains settings for extensions.                                                                |
-| mainExtension      | string                 | no           | "DESrvInternal" | 1.4.0            | ID of extension what will capture DESrv's stdio.                                                 |
+| ↘ | Param               | Type            | Required? | Default value        | Description                                                                                                                 |
+|---|---------------------|-----------------|-----------|----------------------|-----------------------------------------------------------------------------------------------------------------------------|
+| 🌐 | locale              | string          | no        | en-US/system culture | Current DESrv locale. Depending on it, you can see translated texts in logs.                                                |
+| ✉ | ipAddress           | string          | yes       | 127.0.0.1            | Default host IP to bind it to sockets.                                                                                      |
+| 📋 | logLevel            | int             | yes       | 0 ()                 | DESrv logger level.                                                                                                         |
+| 📟 | simConsoleKeys      | {string:string} | no        | *as in your console* | Keys to control simulatenous console input.                                                                                 |
+| 🔒 | preferSecure        | bool            | no        | false                | Prefers all sockets to use secured connection (in example HTTPS instead of HTTP, WSS instead of standard Websockets, etc.). |
+| 📂 | extensionsDir       | string          | yes       | ./extensions         | Path to directory where is all extensions stored.                                                                           |
+| 🔎 | extensionsFindDepth | int             | no        | 2                    | How deeply will extensions in subfolders be searched.                                                                       |
+| ✅ | extensionsWhitelist | string[]        | no        | []                   | Indicates which extensions is allowed to load.                                                                              |
+| 📥 | mainExtension       | string          | yes       | DESrvInternal        | ID of extension what will capture DESrv's stdio.                                                                            |
+| 🔁 | sharedLibsDir       | strng           | yes       | ./libs-shared        | Path to directory with shared libraries and packages.                                                                       |
+| 🔍 | sharedLibsFindDepth | int             | no        | 2                    | How deeply will shared libraries and packages in subfolders be searched.                                                    |
+| 🗄 | staticResourcesDir  | string          | yes       | ./static-rsrc        | Path to directory with shared static resources.                                                                             |
