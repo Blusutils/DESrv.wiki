@@ -1,3 +1,4 @@
+### [Home](https://github.com/Blusutils/DESrv/wiki/)
 ### Install and setup
 * [Setup step-by-step](https://github.com/Blusutils/DESrv/wiki/Setup-DESrv-step-by-step)
 * [Configuration guide](https://github.com/Blusutils/DESrv/wiki/Configuration-guide)
