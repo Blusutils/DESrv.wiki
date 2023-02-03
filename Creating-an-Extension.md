@@ -1,26 +1,29 @@
 # Creating an Extension
-## Prerequesties
+DESrv supports plugin-like extensions. Here you can see an example for simple Plugin and Addon extensions.
+
+## Prerequesties for all
 
 * [.NET SDK 6.0](https://dotnet.microsoft.com/en-us/download)
 * Visual Studio 2022 (17) (optioal, but recommended)
 
-## Template usage
-0. Use [this](https://github.com/Blusutils/desrv-pdk-example) template repo through GitHub (optional and not required)
+## Plugin: using template
+0. Use [this](https://github.com/Blusutils/desrv-pdk-example) template repo through GitHub (optional and not required).
 1. Clone template:
 ```powershell
-# replace to link to your fork if you made it
+# replace to link to your generated repo if you made it
 git clone https://github.com/Blusutils/desrv-pdk-example.git
 ```
-2. Replace reference to PDK from local DLL to downloaded with DESrv
-3. Edit project file, namecpace, class names, values of ID and so on in `des-pdk-example/Class1.cs`
-4. Write your plugin
+2. Replace reference to PDK from local DLL to downloaded with DESrv.
+  2.1. Also you can add some references to libraries in `libs-shared` directory.
+3. Edit project file, namecpace, class names, values of ID and so on in `des-pdk-example/Class1.cs`.
+4. Write your plugin.
 5. Build project from VS or CLI:
 ```powershell
 dotnet build
 ```
-6. Put out extension to `extensions` folder in DESrv directory.
+6. Put out DLL to `extensions` directory.
 
-## Creating plugin from a scratch
+## Plugin: from a scratch
 
 1. Create `Class Library` project from VS or using CLI:
 ```powershell
@@ -32,13 +35,9 @@ dotnet new classlib
 ```powershell
 dotnet add reference "./path/to/pdk/in/desrv/PDK.dll"
 ```
+  2.1. Also you can add some references to libraries in `libs-shared` directory.
 
-3. (optional) Install DESCEndLib:
-```powershell
-Install-Package DESCEndLib
-```
-
-4. Paste following code to .cs file (replace namecpace, class names and values of ID and so on):
+4. Paste following code to main .cs file (replace namecpace, class names and values of ID and so on). Don't forget to implement your plugin features too!
 ```csharp
 using DESrv.PDK;
 namespace DESPDKExamples1 {
@@ -77,23 +76,9 @@ namespace DESPDKExamples1 {
 }
 ```
 
-    Don't forget to implement your plugin features too.
-
 5. Build project from VS or CLI:
 ```powershell
 dotnet build
 ```
 
-6. Put out extension to `extensions` folder in DESrv directory.
-
-## Creating extension with random provider
-1. Create a plain extension using guides above.
-2. Then, create class derived from `DESrv.PDK.Random.RandomBase`, implement `GetRandInt()`, `GetRandInt(int startRange, int endRange)`, `Seed(int value)` methods.
-3. Create field `randomNumberGenerator` in extension main class. Like this:
-```cs
-public class MyRandom : RandomProvider { /* imagine implementations */ }
-public class MyExt : AbstractPDKExtension {
-  public override ExtensionMetadata Metadata { get; set; } = new() { ... };
-  public MyRandom randomNumberGenerator = new();
-}
-```
+6. Put out extension to `extensions` directory.
