@@ -27,8 +27,8 @@ dotnet build
 
 1. Create `Class Library` project from VS or using CLI:
 ```powershell
-mkdir MyPlugin && cd MyPlugin
-dotnet new classlib
+dotnet new classlib -o MyPlugin
+cd MyPlugin
 ```
 
 2. Replace reference path to your DESrv directory.
