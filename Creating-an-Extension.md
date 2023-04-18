@@ -14,8 +14,7 @@ DESrv supports plugin-like extensions. Here you can see an example for simple Pl
 # replace to link to your generated repo if you made it
 git clone https://github.com/Blusutils/desrv-pdk-example.git
 ```
-2. Replace reference to PDK from local DLL to downloaded with DESrv.
-> 2.1. Also you can add some references to libraries in `libs-shared` directory.
+2. Replace reference path to your DESrv directory.
 3. Edit project file, namecpace, class names, metadata values and so on in `des-pdk-example/Class1.cs`.
 4. Write your plugin.
 5. Build project from VS or CLI:
@@ -32,11 +31,7 @@ mkdir MyPlugin && cd MyPlugin
 dotnet new classlib
 ```
 
-2. Add reference to PDK:
-```powershell
-dotnet add reference "./path/to/DESrv.PDK.dll"
-```
-> 2.1. Also you can add some references to libraries in `libs-shared` directory.
+2. Replace reference path to your DESrv directory.
 
 3. Paste following code to main .cs file (replace namecpace, class names, metadata values and so on). Don't forget to implement your plugin features too!
 ```csharp
